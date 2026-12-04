@@ -37,12 +37,12 @@ An Infrastructure as Code (IaC) template to deploy an **Azure Logic App Standard
 
 A Logic App Standard is a Functions host under the hood. Its host runtime needs **four** Storage subresources privately reachable:
 
-| Subresource | Used for |
-|---|---|
-| **File** | Content share (`host.json`, workflow definitions) |
-| **Blob** | Extension-bundle cache, logs |
-| **Queue** | Internal WebJobs coordination (scale controller) |
-| **Table** | Internal WebJobs metadata |
+| Subresource | Used for                                          |
+| ----------- | ------------------------------------------------- |
+| **File**    | Content share (`host.json`, workflow definitions) |
+| **Blob**    | Extension-bundle cache, logs                      |
+| **Queue**   | Internal WebJobs coordination (scale controller)  |
+| **Table**   | Internal WebJobs metadata                         |
 
 Creating only the obvious two (File, Blob) leaves Queue/Table resolving to public IPs. Once the account is network-locked, Storage rejects every such request with **HTTP 403 Forbidden**. The host fails to boot about 600 ms after start, the portal designer shows a generic error, and the real cause stays hidden until you check Kudu. This template creates all four by default:
 
