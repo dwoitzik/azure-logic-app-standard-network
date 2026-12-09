@@ -107,7 +107,7 @@ terraform apply
 
 ## Write-up
 
-Read the full story (the 403 postmortem, why four plausible fixes failed, and how the generic rebuild avoids the trap):
+Read the write-up (the 403 failure pattern, why three plausible fixes don't help, and how this template avoids the trap):
 
 **[Azure Logic App Standard: Private Storage Needs Four Private Endpoints →](https://woitzik.dev/blog/azure-logic-app-standard-four-private-endpoints/)**
 
